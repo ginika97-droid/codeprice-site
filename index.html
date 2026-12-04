@@ -87,6 +87,96 @@
     .step-number{font:10px ui-monospace,monospace;letter-spacing:.12em;color:#aa7480}
     .step h3{font-size:17px;letter-spacing:-.04em;margin:25px 0 7px}
     .step p{font-size:12px;color:var(--muted);line-height:1.65;margin:0}
+
+    .demo-calculation{margin:34px 0 42px}
+    .demo-heading{max-width:680px;margin:0 0 20px}
+    .demo-heading h3{font-size:clamp(26px,3.2vw,38px);line-height:.98;letter-spacing:-.07em;margin:10px 0 8px}
+    .demo-heading h3 em{font-style:normal;color:var(--pink-strong)}
+    .demo-heading p{max-width:560px;margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+    .demo-workbench{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.8fr);gap:clamp(22px,4vw,48px);align-items:center;padding:clamp(14px,3vw,30px);background:linear-gradient(135deg,#f7f5f5,#f1edef);border:1px solid var(--line);position:relative;overflow:hidden}
+    .demo-workbench:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,transparent 0 43%,#fff5 43.1% 44%,transparent 44.1% 100%)}
+    .demo-product{position:relative;z-index:1;background:#fff;border:1px solid #e4e0e2;box-shadow:0 16px 36px #1717190b}
+    .demo-browserbar{height:34px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #e7e3e5;color:#777277;font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+    .demo-browser-dots{display:flex;gap:4px}.demo-browser-dots i{width:6px;height:6px;border-radius:50%;background:#d8d3d5}.demo-browser-dots i:first-child{background:#d7a4b0}
+    .demo-product-layout{display:grid;grid-template-columns:minmax(125px,.82fr) minmax(0,1.18fr);gap:20px;align-items:center;padding:20px}
+    .demo-product-photo{aspect-ratio:4/5;overflow:hidden;background:#f6f3f4}
+    .demo-product-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+    .demo-product-info{min-width:0}
+    .demo-product-meta{font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.11em;text-transform:uppercase;color:#888388}
+    .demo-product-name{font-size:clamp(17px,2vw,23px);line-height:1.05;letter-spacing:-.055em;margin:10px 0 5px}
+    .demo-product-detail{font-size:10px;color:var(--muted);margin:0 0 15px}
+    .demo-price-line{display:flex;align-items:baseline;gap:9px;margin:0 0 14px}
+    .demo-price{font-size:27px;font-weight:750;letter-spacing:-.065em}
+    .demo-price-line del{font-size:11px;color:#918c91}
+    .demo-offer{padding:12px 13px;background:#fbf3f5;border:1px solid #ead4da}
+    .demo-offer-label{font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#80777c}
+    .demo-offer p{font-size:11px;line-height:1.5;margin:6px 0 0;color:#3c3539}
+    .demo-offer strong{font-weight:700}
+    .demo-code{display:inline-block;margin:0 2px;padding:2px 5px;border:1px dashed #cb8998;color:#873b58;font:700 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}
+    .demo-check{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:13px;padding:12px 14px;border:0;background:var(--black);color:#fff;font:700 9px Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:transform .2s,background .2s}
+    .demo-check:hover{transform:translateY(-2px);background:#2a282a}
+    .demo-check:focus-visible{outline:2px solid var(--pink-strong);outline-offset:3px}
+    .demo-check:disabled{opacity:.78;cursor:wait}
+    .demo-status{min-height:28px;margin:9px 0 0;color:#777277;font-size:9px;line-height:1.5}
+    .demo-result{position:relative;z-index:1;min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:12px;background:radial-gradient(ellipse at 50% 42%,#fff 0,#f6f3f4 70%);border:1px solid #ebe7e9}
+    .demo-result:after{content:"";position:absolute;left:9%;right:9%;top:7%;height:1px;background:linear-gradient(90deg,transparent,#c77b8c,transparent);opacity:0;pointer-events:none}
+    .demo-result-head{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#777277}
+    .demo-result-status{display:flex;align-items:center;gap:6px;white-space:nowrap;color:#8a7079}
+    .demo-result-status:before{content:"";width:6px;height:6px;border-radius:50%;background:#c7c0c3}
+    .demo-workbench.is-reading .demo-result:after{animation:demo-scan 1.05s ease-in-out infinite;opacity:.8}
+    .demo-workbench.is-reading .demo-result-status:before{background:#bb6d82;animation:demo-pulse .9s ease-in-out infinite}
+    @keyframes demo-scan{from{transform:translateY(0);opacity:0}20%{opacity:.8}to{transform:translateY(330px);opacity:0}}
+    @keyframes demo-pulse{50%{box-shadow:0 0 0 5px #dbaab530}}
+    .demo-paper{position:relative;width:min(100%,320px);aspect-ratio:3/4;background:url("assets/codeprice-receipt-demo.png") center/100% 100% no-repeat;filter:drop-shadow(0 12px 10px #201a1e18);transform:perspective(1000px) rotateX(-16deg) rotateZ(-1.1deg) scale(.97) translateY(5px);transform-origin:50% 0;clip-path:inset(0 0 66% 0);transition:clip-path 1s cubic-bezier(.18,.78,.2,1),transform .95s cubic-bezier(.18,.78,.2,1),filter .9s ease}
+    .demo-paper:before{content:"";position:absolute;z-index:2;left:11%;right:11%;top:30%;height:28px;background:linear-gradient(180deg,#5e555712,transparent 45%,#352d3218);box-shadow:0 2px 5px #27202612;opacity:.82;transform-origin:top;transition:opacity .3s,transform .55s}
+    .demo-paper-content{position:absolute;inset:7.5% 13% 8%;color:#211f21;font-family:Arial,Helvetica,sans-serif}
+    .demo-receipt-brand{font-size:17px;font-weight:800;letter-spacing:-1.4px}
+    .demo-receipt-brand em{font-style:normal;color:var(--pink-strong)}
+    .demo-receipt-brand sup{font-size:7px;vertical-align:top;margin-left:2px}
+    .demo-receipt-title{text-align:center;margin-top:14px;font-size:20px;font-weight:800;letter-spacing:-.09em}
+    .demo-receipt-subtitle{text-align:center;margin-top:4px;color:#777176;font:7px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em}
+    .demo-receipt-dash{border-top:1px dashed #6c676a;margin:13px 0 10px}
+    .demo-receipt-row{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid #756e721c;font-size:9px}
+    .demo-receipt-row span{color:#696368;letter-spacing:.04em}
+    .demo-receipt-row strong{font-size:10px}
+    .demo-receipt-result{border-top:1px dashed #6c676a;margin-top:12px;padding-top:11px}
+    .demo-receipt-result-label{font:700 7px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em;color:#5e585d;white-space:nowrap}
+    .demo-receipt-total{margin-top:2px;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.09em}
+    .demo-receipt-saving{display:flex;align-items:baseline;gap:7px;margin-top:8px;color:#b52e4e;font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:16px;font-weight:700;letter-spacing:-.035em;transform:rotate(-1deg)}
+    .demo-receipt-saving strong{font-size:19px}
+    .demo-receipt-note{margin-top:14px;padding-top:9px;border-top:1px dashed #6c676a;color:#686267;font-size:7px;line-height:1.45}
+    .demo-receipt-barcode{height:25px;margin:10px auto 0;width:66%;background:repeating-linear-gradient(90deg,#1d1b1c 0 2px,transparent 2px 4px,#1d1b1c 4px 5px,transparent 5px 8px,#1d1b1c 8px 11px,transparent 11px 14px)}
+    .demo-receipt-caption{margin:4px 0 0;text-align:center;color:#6a6469;font:6px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em}
+    .demo-receipt-content>*:not(.demo-receipt-brand){opacity:0;transform:translateY(7px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+    .demo-workbench.is-revealing .demo-paper{clip-path:inset(0);transform:perspective(1000px) rotateX(0) rotateZ(.18deg) scale(1) translateY(0);filter:drop-shadow(0 22px 18px #201a1e26)}
+    .demo-workbench.is-revealing .demo-paper:before{opacity:0;transform:scaleY(.18)}
+    .demo-workbench.is-revealing .demo-receipt-content>*:not(.demo-receipt-brand){opacity:1;transform:translateY(0)}
+    .demo-workbench.is-revealing .demo-receipt-title{transition-delay:.16s}
+    .demo-workbench.is-revealing .demo-receipt-subtitle{transition-delay:.22s}
+    .demo-workbench.is-revealing .demo-receipt-row{transition-delay:.3s}
+    .demo-workbench.is-revealing .demo-receipt-result-label{transition-delay:.48s}
+    .demo-workbench.is-revealing .demo-receipt-total{transition-delay:.58s}
+    .demo-workbench.is-revealing .demo-receipt-saving{transition-delay:.7s}
+    .demo-workbench.is-revealing .demo-receipt-note,.demo-workbench.is-revealing .demo-receipt-barcode,.demo-workbench.is-revealing .demo-receipt-caption{transition-delay:.78s}
+    .demo-receipt-brand{opacity:1}
+    .demo-receipt-hint{position:absolute;left:14px;right:14px;bottom:12px;text-align:center;color:#817b80;font:7px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.11em;text-transform:uppercase}
+    @media(max-width:760px){
+      .demo-calculation{margin:28px 0 34px}
+      .demo-workbench{grid-template-columns:1fr;gap:15px;padding:11px}
+      .demo-product-layout{grid-template-columns:minmax(102px,.8fr) minmax(0,1.2fr);gap:12px;padding:13px}
+      .demo-product-photo{aspect-ratio:4/5}
+      .demo-product-meta,.demo-offer-label{font-size:7px}
+      .demo-product-detail{font-size:9px;margin-bottom:10px}
+      .demo-price{font-size:24px}
+      .demo-offer{padding:9px}
+      .demo-offer p{font-size:10px}
+      .demo-result{min-height:0;padding:36px 10px 28px}
+      .demo-paper{width:min(88%,310px)}
+      .demo-receipt-total{font-size:42px}
+      .demo-receipt-saving{font-size:15px}
+      .demo-receipt-saving strong{font-size:18px}
+      .demo-check{padding:11px 8px;font-size:8px}
+    }
     .dark-section{background:#171719;color:#fff;position:relative;overflow:hidden}
     .dark-section:after{content:"";position:absolute;right:-150px;top:-210px;width:420px;height:420px;border:1px solid #ffffff1b;border-radius:50%;box-shadow:0 0 0 30px #ffffff08,0 0 0 62px #ffffff05}
     .dark-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center;position:relative;z-index:1}
@@ -149,7 +239,45 @@
       </div>
     </section>
     <section class="note-strip" aria-label="CodePrice at a glance"><div class="wrap note-grid"><div class="note"><b>See the offer in context</b><p>Product price and advertised discount together on the page.</p></div><div class="note"><b>Skip checkout guesswork</b><p>Get an estimate before trying a code at checkout.</p></div><div class="note"><b>Make your call</b><p>Check the retailer’s terms and confirm the final price before paying.</p></div></div></section>
-    <section class="section" id="how"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Hate checkout maths?</div><h2>Know the price<br>before the basket.</h2></div><p>Ever wanted to know what an item might cost after a discount without doing the maths in your head—or waiting until it’s in your basket to find out? With CodePrice, you can see an estimate while you shop. Here’s how it works.</p></div><div class="steps"><article class="step"><div class="step-number">01 / FIND</div><h3>Open a product page</h3><p>Choose a product page in Chrome and open CodePrice when you want to check it.</p></article><article class="step"><div class="step-number">02 / ESTIMATE</div><h3>See the price after the code</h3><p>When it can identify the product price and offer, CodePrice shows an estimate and saving.</p></article><article class="step"><div class="step-number">03 / CHECK</div><h3>Confirm with the retailer</h3><p>Retailer rules decide the final amount. Check eligibility, delivery, tax and exclusions before paying.</p></article></div></div></section>
+    <section class="section" id="how"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Hate checkout maths?</div><h2>Know the price<br>before the basket.</h2></div><p>Ever wanted to know what an item might cost after a discount without doing the maths in your head—or waiting until it’s in your basket to find out? With CodePrice, you can see an estimate while you shop. Here’s how it works.</p></div>
+        <div class="demo-calculation reveal">
+          <div class="demo-heading"><div class="eyebrow">Interactive example · 01</div><h3>Let CodePrice do the maths.</h3><p>A sample shop advertises 30% off with code 30OFF. Tap to watch CodePrice read the visible price and offer, then reveal the estimated result on the product page.</p></div>
+          <div class="demo-workbench" id="codeprice-demo">
+            <article class="demo-product" aria-label="Illustrative product page">
+              <div class="demo-browserbar"><span class="demo-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>EXAMPLE RETAILER · PRODUCT PAGE</span></div>
+              <div class="demo-product-layout">
+                <div class="demo-product-photo"><img src="assets/codeprice-vintage-bag.jpg" alt="Black leather handbag with silver details, shown as a sample product"></div>
+                <div class="demo-product-info">
+                  <div class="demo-product-meta">Sample product · no retailer</div>
+                  <h4 class="demo-product-name">The Arc Mini Bag</h4>
+                  <p class="demo-product-detail">Sculptural everyday shoulder bag</p>
+                  <div class="demo-price-line"><strong class="demo-price">£94.00</strong><del>£120.00</del></div>
+                  <div class="demo-offer"><div class="demo-offer-label">Offer on this page</div><p>Use code <strong class="demo-code">30OFF</strong><br>for 30% off at checkout</p></div>
+                  <button class="demo-check" id="demo-run" type="button" aria-controls="demo-paper">Check this page <span aria-hidden="true">↗</span></button>
+                  <p class="demo-status" id="demo-status" role="status" aria-live="polite">Ready when you are. The result is an estimate; the retailer confirms the final price.</p>
+                </div>
+              </div>
+            </article>
+            <div class="demo-result" aria-label="CodePrice example receipt and estimated calculation">
+              <div class="demo-result-head"><span>THE CODEPRICE ESTIMATE</span><span class="demo-result-status">WAITING</span></div>
+              <div class="demo-paper" id="demo-paper" aria-hidden="true">
+                <div class="demo-paper-content demo-receipt-content">
+                  <div class="demo-receipt-brand">code<em>price</em><sup>®</sup></div>
+                  <div class="demo-receipt-title">PRICE CHECK</div>
+                  <div class="demo-receipt-subtitle">SEE IT BEFORE YOU BUY IT</div>
+                  <div class="demo-receipt-dash"></div>
+                  <div class="demo-receipt-row"><span>PRODUCT PRICE</span><strong>£94.00</strong></div>
+                  <div class="demo-receipt-row"><span>CODE 30OFF · 30%</span><strong>−£28.20</strong></div>
+                  <div class="demo-receipt-result"><div class="demo-receipt-result-label">AFTER CODEPRICE'S CALCULATION</div><div class="demo-receipt-total">£65.80</div><div class="demo-receipt-saving"><span>You save</span><strong>£28.20</strong></div></div>
+                  <div class="demo-receipt-note">Estimate based on the advertised offer. Confirm eligibility and total at checkout.</div>
+                  <div class="demo-receipt-barcode" aria-hidden="true"></div>
+                  <div class="demo-receipt-caption">CP · PRICE NOTE</div>
+                </div>
+                <div class="demo-receipt-hint">Sample figures · click “Check this page” to reveal</div>
+              </div>
+            </div>
+          </div>
+        </div><div class="steps"><article class="step"><div class="step-number">01 / FIND</div><h3>Open a product page</h3><p>Choose a product page in Chrome and open CodePrice when you want to check it.</p></article><article class="step"><div class="step-number">02 / ESTIMATE</div><h3>See the price after the code</h3><p>When it can identify the product price and offer, CodePrice shows an estimate and saving.</p></article><article class="step"><div class="step-number">03 / CHECK</div><h3>Confirm with the retailer</h3><p>Retailer rules decide the final amount. Check eligibility, delivery, tax and exclusions before paying.</p></article></div></div></section>
     <section class="section dark-section" id="privacy"><div class="wrap dark-grid"><div><div class="eyebrow">Your page stays yours</div><h2>Useful maths.<br><em>Kept local.</em></h2><p>CodePrice reads relevant product and offer information from the active page when you open the extension. The scan runs in your browser; page content isn’t sent to CodePrice.</p><p>It doesn’t scan tabs in the background or keep a browsing history. Read the full <a href="privacy.html">Privacy Policy</a>.</p></div><div class="estimate" aria-label="Illustrative CodePrice price calculation"><div class="estimate-label">Price after the example code</div><div class="estimate-total">£65.80</div><div class="estimate-saving">You save £28.20</div><div class="estimate-rule"></div><div class="estimate-row"><span>Site’s price</span><strong>£94.00</strong></div><div class="estimate-row"><span>Site’s advertised discount</span><strong>30% off</strong></div><div class="example-tag">ILLUSTRATIVE EXAMPLE</div><p class="fine-print">Offer terms and exclusions can change the final price. Confirm at checkout.</p></div></div></section>
     <section class="section"><div class="wrap privacy-grid"><div><div class="eyebrow">Honest estimates</div><h2>Clear numbers.<br>Real-world caveats.</h2></div><div class="privacy-copy">Promotions don’t work the same way on every item. Some shops apply discounts only in the basket or exclude selected products. CodePrice shows an estimate when it can read the relevant details; the retailer’s checkout is the final word.</div></div></section>
     <section class="section" id="faq"><div class="wrap faq-grid"><div><div class="eyebrow">Quick answers</div><h2>A little more detail.</h2></div><div class="faq-list"><details><summary>Does CodePrice work on every shop?</summary><p>Retailer pages vary. CodePrice is designed to scan the active product page, but it may not recognise every layout, dynamic price or offer format.</p></details><details><summary>Will it know if a code definitely works?</summary><p>No. It estimates from price and promotion information visible on the page. Only the retailer can confirm eligibility and the final checkout total.</p></details><details><summary>What information does CodePrice use?</summary><p>When opened, it reads product price and promotion information from the selected active tab and processes the scan locally. See the <a href="privacy.html">Privacy Policy</a> for details.</p></details></div></div></section>
@@ -159,8 +287,44 @@
   <script>
     (()=>{
       const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const demo=document.getElementById('codeprice-demo');
+      const demoButton=document.getElementById('demo-run');
+      const demoStatus=document.getElementById('demo-status');
+      const demoPaper=document.getElementById('demo-paper');
+      const demoState=document.querySelector('.demo-result-status');
+      if(demo&&demoButton&&demoStatus&&demoPaper&&demoState){
+        let demoTimers=[];
+        demoButton.addEventListener('click',()=>{
+          demoTimers.forEach((timer)=>clearTimeout(timer));
+          demoTimers=[];
+          demo.classList.remove('is-reading','is-revealing');
+          demoButton.disabled=true;
+          demoButton.textContent='Reading product price…';
+          demoStatus.textContent='Reading the product price and advertised code on this sample page…';
+          demoState.textContent='READING';
+          demoPaper.setAttribute('aria-hidden','true');
+          window.requestAnimationFrame(()=>demo.classList.add('is-reading'));
+          const revealDelay=reduceMotion?0:720;
+          const finishDelay=reduceMotion?30:1800;
+          demoTimers.push(window.setTimeout(()=>{
+            demo.classList.remove('is-reading');
+            demo.classList.add('is-revealing');
+            demoPaper.setAttribute('aria-hidden','false');
+            demoButton.textContent='Calculating the estimate…';
+            demoStatus.textContent='Offer found: 30OFF takes 30% (£28.20) off £94.00.';
+            demoState.textContent='OFFER FOUND';
+          },revealDelay));
+          demoTimers.push(window.setTimeout(()=>{
+            demoButton.disabled=false;
+            demoButton.textContent='Replay the demo';
+            demoStatus.textContent='Estimated price: £65.80. Estimated saving: £28.20. The retailer confirms the final checkout total.';
+            demoState.textContent='ESTIMATE READY';
+          },finishDelay));
+        });
+      }
       if(reduceMotion||!('IntersectionObserver' in window)) return;
-      const items=document.querySelectorAll('.note,.step,.dark-grid > div,.privacy-grid > div,.faq-grid > div,.contact-row,.footer-row');
+      const items=document.querySelectorAll('.note,.step,.demo-calculation,.dark-grid > div,.privacy-grid > div,.faq-grid > div,.contact-row,.footer-row');
       document.documentElement.classList.add('js-motion');
       items.forEach((item,index)=>{
         item.classList.add('reveal');
@@ -176,3 +340,4 @@
   </script>
 </body>
 </html>
+
