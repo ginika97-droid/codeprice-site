@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".48" stop-color="#faf9f8"/>
+      <stop offset="1" stop-color="#f3f0ef"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".42" cy=".34" r=".82">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#eee9e8" stop-opacity=".24"/>
+    </radialGradient>
+    <filter id="soft" x="-10%" y="-25%" width="120%" height="150%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="13"/>
+      <feColorMatrix values=".55 0 0 0 .45 .55 0 0 0 .43 .55 0 0 0 .42 0 0 0 .10 0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#stone)"/>
+  <rect width="1600" height="900" fill="url(#light)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M-100 704C115 660 188 594 350 612s217 81 356 28 182-147 338-120 230 89 365 25 178-135 300-122" stroke="#b9adaf" stroke-opacity=".25" stroke-width="17" filter="url(#soft)"/>
+    <path d="M-80 704C130 663 208 601 352 617s217 75 350 25 189-141 339-117 231 85 368 20 179-129 295-118" stroke="#c4b9ba" stroke-opacity=".32" stroke-width="5"/>
+    <path d="M-80 694C130 653 208 591 352 607s217 75 350 25 189-141 339-117 231 85 368 20 179-129 295-118" stroke="#fff" stroke-opacity=".88" stroke-width="2"/>
+    <path d="M124-90C194 72 271 138 420 172s182 4 294 73 155 171 274 153 207-101 331-48 186 108 365 54" stroke="#b8adaf" stroke-opacity=".22" stroke-width="13" filter="url(#soft)"/>
+    <path d="M124-90C194 72 271 138 420 172s182 4 294 73 155 171 274 153 207-101 331-48 186 108 365 54" stroke="#c7bdbd" stroke-opacity=".34" stroke-width="4"/>
+    <path d="M124-99C194 63 271 129 420 163s182 4 294 73 155 171 274 153 207-101 331-48 186 108 365 54" stroke="#fff" stroke-opacity=".84" stroke-width="1.8"/>
+    <path d="M505 1010c-13-152 89-222 185-271s92-129 197-171 179-29 238-80 98-113 193-115 176 19 325-28" stroke="#b8adaf" stroke-opacity=".2" stroke-width="11" filter="url(#soft)"/>
+    <path d="M505 1010c-13-152 89-222 185-271s92-129 197-171 179-29 238-80 98-113 193-115 176 19 325-28" stroke="#c7bdbd" stroke-opacity=".3" stroke-width="3.5"/>
+  </g>
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".34"/>
+</svg>
