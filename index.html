@@ -293,6 +293,7 @@
       const demoStatus=document.getElementById('demo-status');
       const demoPaper=document.getElementById('demo-paper');
       const demoState=document.querySelector('.demo-result-status');
+      const demoHint=document.querySelector('.demo-receipt-hint');
       if(demo&&demoButton&&demoStatus&&demoPaper&&demoState){
         let demoTimers=[];
         demoButton.addEventListener('click',()=>{
@@ -303,6 +304,7 @@
           demoButton.textContent='Reading product price…';
           demoStatus.textContent='Reading the product price and advertised code on this sample page…';
           demoState.textContent='READING';
+          if(demoHint)demoHint.textContent='Reading the sample offer…';
           demoPaper.setAttribute('aria-hidden','true');
           window.requestAnimationFrame(()=>demo.classList.add('is-reading'));
           const revealDelay=reduceMotion?0:720;
@@ -314,12 +316,14 @@
             demoButton.textContent='Calculating the estimate…';
             demoStatus.textContent='Offer found: 30OFF takes 30% (£28.20) off £94.00.';
             demoState.textContent='OFFER FOUND';
+            if(demoHint)demoHint.textContent='Illustrative estimate · confirm at checkout';
           },revealDelay));
           demoTimers.push(window.setTimeout(()=>{
             demoButton.disabled=false;
             demoButton.textContent='Replay the demo';
             demoStatus.textContent='Estimated price: £65.80. Estimated saving: £28.20. The retailer confirms the final checkout total.';
             demoState.textContent='ESTIMATE READY';
+            if(demoHint)demoHint.textContent='Illustrative estimate · confirm at checkout';
           },finishDelay));
         });
       }
