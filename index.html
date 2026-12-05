@@ -275,7 +275,7 @@
     .story-ext-foot{margin-top:8px;padding-top:6px;border-top:1px dashed #8c8589;color:#6d666b;font-size:6px;line-height:1.45}.story-ext-barcode{height:17px;margin:5px auto 0;width:61%;background:repeating-linear-gradient(90deg,#1d1b1c 0 2px,transparent 2px 4px,#1d1b1c 4px 5px,transparent 5px 8px,#1d1b1c 8px 11px,transparent 11px 14px)}.story-ext-checked{width:100%;height:27px;margin-top:6px;border:1px solid #fff;background:#171719;color:#fff;box-shadow:0 2px 0 #d7a4b0;font-size:7px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
     .story-final-layout{height:100%;display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:clamp(10px,2vw,24px);padding:clamp(12px,2vw,24px);background:#faf9f8 url("assets/codeprice-counter-surface.svg") center/100% 100% no-repeat;overflow:hidden}
     .story-final-copy{padding-left:clamp(4px,2vw,22px)}.story-final-copy .eyebrow{font-size:8px}.story-final-copy h4{max-width:330px;margin:12px 0 7px;font-size:clamp(27px,4vw,50px);line-height:.91;letter-spacing:-.08em}.story-final-copy p{max-width:250px;margin:0;color:#6d676b;font-size:10px;line-height:1.6}.story-replay{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:38px;padding:0 13px;border:1px solid #171719;background:#171719;color:#fff;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:transform .2s,background .2s}.story-replay:hover{background:#363236;transform:translateY(-2px)}.story-replay:focus-visible{outline:2px solid var(--pink-strong);outline-offset:3px}
-    .story-final-paper-wrap{position:relative;height:100%;display:grid;place-items:center;min-height:0;perspective:1100px;isolation:isolate}
+    .story-final-paper-wrap{position:relative;height:100%;display:grid;place-items:center;min-height:0;perspective:1100px;isolation:isolate}.story-final-video{display:block;width:min(100%,920px);height:auto;max-height:100%;aspect-ratio:16/9;object-fit:contain;background:transparent;filter:drop-shadow(0 16px 18px #211a1f28)}
     .story-final-paper-wrap.is-resetting .story-final-crumpled,.story-final-paper-wrap.is-resetting .story-final-paper,.story-final-paper-wrap.is-resetting .story-final-fold,.story-final-paper-wrap.is-resetting .story-final-paper-content>*{transition:none!important}
     .story-final-crumpled{position:absolute;z-index:2;width:min(92%,600px);height:100%;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 18px 17px #211a1f38);transform:rotate(-4deg) scale(1);opacity:1;transition:opacity 1.35s cubic-bezier(.4,0,.2,1) .12s,transform 1.65s cubic-bezier(.2,.78,.18,1),filter 1.25s ease}
     .story-final-paper{position:relative;width:min(62%,345px);height:auto;aspect-ratio:360/480;background:url("assets/codeprice-receipt-paper-optimized.png") center/100% 100% no-repeat;filter:drop-shadow(0 10px 12px #211a1f1f);transform:perspective(1200px) rotateX(40deg) rotateY(-34deg) rotateZ(-23deg) scale(.28) translateY(28px);transform-origin:50% 50%;clip-path:polygon(41% 32%,58% 27%,74% 43%,69% 61%,53% 76%,34% 69%,26% 52%,36% 39%);opacity:0;overflow:visible;transform-style:preserve-3d;transition:clip-path 2.25s cubic-bezier(.18,.74,.2,1),transform 2.25s cubic-bezier(.18,.74,.2,1),filter 1.6s ease,opacity .2s ease .12s}
@@ -312,7 +312,7 @@
       .story-feature{height:320px}.story-feature-photo{min-height:0}
       .story-product-body{grid-template-columns:1fr;grid-template-rows:minmax(250px,.92fr) auto}.story-product-copy{padding:14px 15px}.story-product-copy h4{font-size:25px;margin:6px 0 3px}.story-product-sub{margin-bottom:8px}.story-price-line{margin-bottom:8px}.story-current-price{font-size:31px}.story-page-offer{padding:7px 8px;font-size:8px}.story-check-button{min-height:32px;margin-top:8px}.story-meta-note{margin-top:5px}
       .story-live-layout{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(300px,1fr) minmax(270px,.85fr);gap:8px;padding:9px}.story-live-product{grid-row:1;grid-column:1;width:100%;height:100%;grid-template-columns:.8fr 1.2fr;grid-template-rows:1fr;gap:8px;padding:8px}.story-live-product-photo{min-height:0}.story-extension-panel{position:relative;grid-row:2;grid-column:1;top:auto;right:auto;bottom:auto;height:100%;width:100%;min-width:0;padding:8px 7px}.story-scan-placeholder{display:flex;grid-row:2;grid-column:1}.story-extension-view.is-popup-open .story-scan-placeholder{display:none}.story-extension-paper{padding:15px 11px 8px;min-height:230px}.story-ext-total{font-size:28px}.story-ext-saving{font-size:13px}.story-chrome-prompt{font-size:0}.story-live-product-copy h4{font-size:18px}
-      .story-final-layout{grid-template-columns:1fr;gap:5px;padding:12px}.story-final-copy{text-align:center;padding:2px}.story-final-copy h4{font-size:28px;margin:6px auto 4px}.story-final-copy p{max-width:280px;margin:0 auto;font-size:9px}.story-final-paper-wrap{min-height:400px}.story-final-paper{width:min(68%,280px)}.story-final-crumpled{height:94%;width:min(94%,460px)}
+      .story-final-layout{grid-template-columns:1fr;gap:5px;padding:12px}.story-final-copy{text-align:center;padding:2px}.story-final-copy h4{font-size:28px;margin:6px auto 4px}.story-final-copy p{max-width:280px;margin:0 auto;font-size:9px}.story-final-paper-wrap{min-height:230px;height:auto}.story-final-video{width:min(100%,520px);height:auto;max-height:360px;aspect-ratio:16/9;object-fit:contain}
       .story-controls{flex-wrap:wrap;justify-content:center;gap:8px}.story-nav-buttons{order:2}.story-step-buttons{order:1;width:100%;justify-content:center}.story-arrow{min-height:44px}.story-step{min-height:44px;width:44px}.story-live-label{text-align:center}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
@@ -380,8 +380,8 @@
               </section>
               <section class="story-slide" data-story-slide="3" role="group" aria-roledescription="slide" aria-label="4 of 4: A paper receipt reveals the estimate" aria-hidden="true" inert>
                 <div class="story-final-layout">
-                  <div class="story-final-copy"><div class="eyebrow">04 / the receipt unfolds</div><h4>Your estimate,<br>in black and white.</h4><p>Watch the crumpled paper open along its creases and settle flat, revealing the estimate and saving.</p><button class="story-replay" type="button" data-story-replay aria-label="Replay the receipt unfolding animation">Replay the receipt <span aria-hidden="true">↻</span></button></div>
-                  <div class="story-final-paper-wrap" id="story-final-paper-wrap"><img class="story-final-crumpled" src="assets/codeprice-receipt-printed-crumpled.jpg" alt="A crumpled, printed thermal shopping receipt on a white marble counter"><article class="story-final-paper" id="story-final-paper" aria-label="Illustrative CodePrice receipt showing a £65.80 estimate and £28.20 saving" aria-hidden="true"><div class="story-final-folds" aria-hidden="true"><span class="story-final-fold"></span><span class="story-final-fold"></span><span class="story-final-fold"></span><span class="story-final-fold"></span></div><div class="story-final-paper-content"><div class="story-final-brand">code<em>price</em><sup>®</sup></div><div class="story-final-title">PRICE CHECK</div><div class="story-final-subtitle">SEE IT BEFORE YOU BUY IT</div><div class="story-final-dash"></div><div class="story-final-row"><span>PRODUCT PRICE</span><strong>£94.00</strong></div><div class="story-final-row"><span>CODE 30OFF · 30%</span><strong>−£28.20</strong></div><div class="story-final-result"><div class="story-final-label">AFTER CODEPRICE'S CALCULATION</div><div class="story-final-total">£65.80</div><div class="story-final-saving">You save £28.20</div></div><div class="story-final-note">Estimate based on the advertised offer. Confirm eligibility and total at checkout.</div><div class="story-final-barcode" aria-hidden="true"></div><div class="story-final-caption">CP · PRICE NOTE</div></div></article></div>
+                  <div class="story-final-copy"><div class="eyebrow">04 / the receipt unfolds</div><h4>Your estimate,<br>in black and white.</h4><p>Watch the receipt open on a white surface to reveal CodePrice’s estimated price and saving.</p><button class="story-replay" type="button" data-story-replay aria-label="Replay the receipt video">Replay the receipt <span aria-hidden="true">↻</span></button></div>
+                  <div class="story-final-paper-wrap" id="story-final-paper-wrap"><video class="story-final-video" id="story-final-video" src="assets/CodePrice-receipt.mp4" poster="assets/codeprice-receipt-printed-crumpled.jpg" preload="metadata" controls playsinline muted aria-label="CodePrice receipt animation revealing the estimated price of £65.80 and saving of £28.20"></video></div>
                 </div>
               </section>
             </div>
@@ -419,8 +419,7 @@
         const discountAmount=story.querySelector('[data-story-discount-amount]');
         const totalOutput=story.querySelector('[data-story-total]');
         const savingOutput=story.querySelector('[data-story-saving]');
-        const paper=document.getElementById('story-final-paper');
-        const paperWrap=document.getElementById('story-final-paper-wrap');
+        const receiptVideo=document.getElementById('story-final-video');
         const stepHeadlines=[
           'STEP 01 / 04 · YOU ENTER THE SHOPPING SITE',
           'STEP 02 / 04 · YOU OPEN THE BLACK SATIN MINI DRESS',
@@ -443,7 +442,7 @@
           'A moving banner tells you to use 30OFF for 30% off at checkout.',
           'The Sloane black satin mini dress is £94.00, with the offer shown beside it.',
           'Click the CodePrice toolbar icon. It scans the visible offer and calculates the estimate.',
-          'A crumpled paper receipt opens along its folds, settles flat and reveals the estimated price and saving.'
+          'The receipt animation opens and reveals CodePrice’s estimated price and saving.'
         ];
         let current=0;
         let scanTimer;
@@ -545,15 +544,13 @@
               extension.classList.remove('is-ready');
             }
           }
-          if(paper){
-            paper.classList.remove('is-uncrumpled');
-            paper.setAttribute('aria-hidden','true');
-            if(paperWrap)paperWrap.classList.remove('is-opening');
+          if(receiptVideo){
+            receiptVideo.pause();
+            try{receiptVideo.currentTime=0}catch{}
             if(current===3)receiptTimer=window.setTimeout(()=>{
-              if(paperWrap)paperWrap.classList.add('is-opening');
-              paper.classList.add('is-uncrumpled');
-              paper.setAttribute('aria-hidden','false');
-            },reduceMotion?0:850);
+              const playback=receiptVideo.play();
+              if(playback&&playback.catch)playback.catch(()=>{});
+            },reduceMotion?0:250);
           }
         };
         steps.forEach((button)=>button.addEventListener('click',()=>showStoryStep(Number(button.dataset.storyStep))));
