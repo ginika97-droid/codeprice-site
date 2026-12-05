@@ -588,6 +588,8 @@
       const stage=document.querySelector('.stage');if(stage){const stageObserver=new IntersectionObserver((entries)=>{entries.forEach((entry)=>entry.target.classList.toggle('is-active',entry.isIntersecting));},{threshold:.2,rootMargin:'-5% 0px -5% 0px'});stageObserver.observe(stage);}    })();
   </script>
 <style id="receipt-ink-fit">#story-final-paper-wrap{container-type:size}.story-video-receipt{width:min(42cqw,66cqh,360px)!important;height:auto!important;max-height:78%!important;aspect-ratio:3/4!important;box-sizing:border-box!important;padding:9% 12% 11%!important;overflow:hidden!important;background:url('assets/codeprice-receipt-transparent.png') center/100% 100% no-repeat!important;filter:drop-shadow(0 14px 16px #211a1f2e)!important}.story-video-receipt>*{min-width:0;max-width:100%;box-sizing:border-box}.story-video-row{gap:6px!important;white-space:normal!important;min-width:0!important;align-items:baseline}.story-video-row span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.story-video-row strong{flex:0 0 auto;white-space:nowrap}.story-video-label{max-width:100%;white-space:normal!important;overflow-wrap:anywhere;line-height:1.35;letter-spacing:.01em}.story-video-total{font-size:clamp(28px,9cqw,42px)!important;line-height:.98}.story-video-saving{max-width:100%;font-size:clamp(11px,3.6cqw,16px)!important;line-height:1.2;overflow-wrap:anywhere}.story-video-note{max-width:100%;font-size:clamp(5px,1.5cqw,7px)!important;line-height:1.4;overflow-wrap:anywhere;word-break:normal}</style>
+<style id="receipt-safe-padding">.story-video-receipt{padding:clamp(12px,5cqw,44px) clamp(12px,5cqw,44px) clamp(14px,6cqw,52px)!important}.story-video-receipt>*{width:100%!important}</style>
+
 
 </body>
 </html>
