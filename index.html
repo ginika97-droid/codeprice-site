@@ -380,8 +380,8 @@
               </section>
               <section class="story-slide" data-story-slide="3" role="group" aria-roledescription="slide" aria-label="4 of 4: A paper receipt reveals the estimate" aria-hidden="true" inert>
                 <div class="story-final-layout">
-                  <div class="story-final-copy"><div class="eyebrow">04 / the receipt unfolds</div><h4>Your estimate,<br>in black and white.</h4><p>Watch the supplied receipt video open on a white marble surface. Its estimate and saving appear as the paper unfolds.</p><button class="story-replay" type="button" data-story-replay aria-label="Replay the receipt video">Replay the receipt <span aria-hidden="true">↻</span></button></div>
-                  <div class="story-final-paper-wrap" id="story-final-paper-wrap"><video class="story-final-video" id="story-final-video" src="assets/CodePrice-receipt.mp4" poster="assets/codeprice-receipt-printed-crumpled.jpg" preload="metadata" controls playsinline muted aria-label="A receipt opens on a white marble counter"></video><article class="story-video-receipt" aria-label="CodePrice estimate: site price £94.00, 30 percent off code 30OFF, estimated price £65.80, saving £28.20" aria-hidden="true"><div class="story-video-brand">code<em>price</em><sup>®</sup></div><div class="story-video-title">PRICE CHECK</div><div class="story-video-subtitle">SEE IT BEFORE YOU BUY IT</div><div class="story-video-rule"></div><div class="story-video-row"><span>SITE PRICE</span><strong>£94.00</strong></div><div class="story-video-row"><span>CODE 30OFF · 30%</span><strong>−£28.20</strong></div><div class="story-video-result"><div class="story-video-label">AFTER CODEPRICE'S CALCULATION</div><div class="story-video-total">£65.80</div><div class="story-video-saving">You save £28.20</div></div><div class="story-video-note">Estimate from the advertised offer. Confirm at checkout.</div></article></div>
+                  <div class="story-final-copy"><div class="eyebrow">04 / the receipt unfolds</div><h4>Your estimate,<br>in black and white.</h4><p>As the paper settles on the marble, CodePrice’s estimate and saving appear on the receipt itself.</p></div>
+                  <div class="story-final-paper-wrap" id="story-final-paper-wrap"><video class="story-final-video" id="story-final-video" src="assets/CodePrice-receipt.mp4" poster="assets/codeprice-receipt-printed-crumpled.jpg" preload="metadata" playsinline muted loop aria-label="A receipt opens on a white marble counter"></video><article class="story-video-receipt" aria-label="CodePrice estimate: site price £94.00, 30 percent off code 30OFF, estimated price £65.80, saving £28.20" aria-hidden="true"><div class="story-video-brand">code<em>price</em><sup>®</sup></div><div class="story-video-title">PRICE CHECK</div><div class="story-video-subtitle">SEE IT BEFORE YOU BUY IT</div><div class="story-video-rule"></div><div class="story-video-row"><span>SITE PRICE</span><strong>£94.00</strong></div><div class="story-video-row"><span>CODE 30OFF · 30%</span><strong>−£28.20</strong></div><div class="story-video-result"><div class="story-video-label">AFTER CODEPRICE'S CALCULATION</div><div class="story-video-total">£65.80</div><div class="story-video-saving">You save £28.20</div></div><div class="story-video-note">Estimate from the advertised offer. Confirm at checkout.</div></article></div>
                 </div>
               </section>
             </div>
@@ -421,7 +421,7 @@
         const savingOutput=story.querySelector('[data-story-saving]');
         const receiptVideo=document.getElementById('story-final-video');
         const receiptStage=document.getElementById('story-final-paper-wrap');
-        if(receiptVideo){receiptVideo.addEventListener('timeupdate',()=>{if(current===3&&receiptVideo.currentTime>=6.8)receiptStage?.classList.add('is-revealing')});receiptVideo.addEventListener('ended',()=>{if(current===3)receiptStage?.classList.add('is-revealing')})}
+        if(receiptVideo){receiptVideo.addEventListener('timeupdate',()=>{if(current===3&&receiptStage)receiptStage.classList.toggle('is-revealing',receiptVideo.currentTime>=6.8)});receiptVideo.addEventListener('ended',()=>{if(current===3)receiptStage?.classList.add('is-revealing')})}
         const stepHeadlines=[
           'STEP 01 / 04 · YOU ENTER THE SHOPPING SITE',
           'STEP 02 / 04 · YOU OPEN THE BLACK SATIN MINI DRESS',
@@ -529,7 +529,7 @@
           if(stepTitle)stepTitle.textContent=stepTitles[current];
           if(stepDescription)stepDescription.textContent=stepDescriptions[current];
           if(previous)previous.disabled=current===0;
-          if(next)next.textContent=current===slides.length-1?'Replay ↻':'Next →';
+          if(next)next.textContent=current===slides.length-1?'Start over ↻':'Next →';
           if(liveLabel)liveLabel.textContent=`0${current+1} / 0${slides.length} · ${descriptions[current]}`;
           if(extension){
             extension.classList.remove('is-popup-open','is-scanning','is-detected');
