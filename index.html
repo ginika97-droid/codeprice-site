@@ -268,14 +268,14 @@
     .story-live-product-photo{position:relative;min-height:190px;height:100%;overflow:hidden;background:#f5f1f0}.story-live-product-photo img{width:100%;height:100%;object-fit:contain;object-position:center 45%;display:block}.story-scan-beam{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#ce8798,transparent);opacity:0;box-shadow:0 0 14px #d18498aa}
     .story-extension-view.is-scanning .story-scan-beam{opacity:1;animation:story-scan 1.05s ease-in-out infinite}@keyframes story-scan{to{transform:translateY(190px)}}
     .story-live-product-copy{min-width:0}.story-live-product-copy .eyebrow{font-size:7px}.story-live-product-copy h4{font-size:clamp(17px,2.2vw,27px);line-height:1;letter-spacing:-.06em;margin:8px 0 4px}.story-live-product-copy p{margin:0 0 8px;color:#797379;font-size:8px}.story-live-price-line{display:flex;align-items:baseline;gap:8px;margin:8px 0 10px}.story-live-site-price{font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.07em}.story-live-was-price{color:#858087;font-size:9px;text-decoration:line-through}.story-live-offer{margin-top:8px;padding:8px 9px;border:1px solid #ead7dd;border-left:2px solid #cc8998;background:#fbf3f5;color:#5b4b51;font-size:8px;line-height:1.4}.story-live-offer b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em}.story-live-details{margin:8px 0 0;color:#767176;font-size:7px;line-height:1.45}.story-live-add{display:inline-flex;align-items:center;justify-content:center;min-height:31px;margin-top:10px;padding:0 14px;background:#171719;color:#fff;font-size:7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-    .story-extension-panel{position:absolute;z-index:8;top:0;right:0;bottom:auto;width:min(280px,calc(100% - 8px));height:min(455px,calc(100% - 14px));min-width:0;display:flex;flex-direction:column;padding:8px 3px 7px;background:#fff;border:1px solid #d7d3d6;box-shadow:0 12px 26px #17171938;transform:translateY(-9px) scale(.985);transform-origin:top right;opacity:0;visibility:hidden;pointer-events:none;transition:transform .38s cubic-bezier(.2,.7,.2,1),opacity .28s ease,visibility .28s;overflow:auto}
+    .story-extension-panel{position:absolute;z-index:8;top:0;right:0;bottom:auto;width:min(280px,calc(100% - 8px));height:min(455px,calc(100% - 14px));min-width:0;display:flex;flex-direction:column;padding:8px 8px 7px;background:#fff;border:1px solid #d7d3d6;box-shadow:0 12px 26px #17171938;transform:translateY(-9px) scale(.985);transform-origin:top right;opacity:0;visibility:hidden;pointer-events:none;transition:transform .38s cubic-bezier(.2,.7,.2,1),opacity .28s ease,visibility .28s;overflow:hidden}
     .story-extension-view.is-popup-open .story-extension-panel{transform:translateY(0) scale(1);opacity:1;visibility:visible;pointer-events:auto}
     .story-ext-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 3px 8px}.story-ext-logo{font-size:15px;font-weight:800;letter-spacing:-1px}.story-ext-logo em{font-style:normal;color:var(--pink-strong)}
     .story-ext-status{display:flex;align-items:center;gap:5px;color:#77616b;font:6px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}.story-ext-status:before{content:"";width:6px;height:6px;border-radius:50%;background:#c6bfc2}.story-extension-view.is-scanning .story-ext-status:before{background:#c7798c;box-shadow:0 0 0 4px #dcaeb72e;animation:story-status .8s ease-in-out infinite alternate}.story-extension-view.is-detected .story-ext-status:before{background:#59a879;box-shadow:0 0 0 3px #59a87924;animation:none}@keyframes story-status{to{box-shadow:0 0 0 7px #dcaeb710}}
     .story-extension-paper{position:relative;flex:1 1 auto;align-self:stretch;min-width:0;min-height:0;width:100%;max-width:100%;height:auto;margin:0;padding:13px 13px 8px;background:url("assets/codeprice-receipt-paper-optimized.png") center/100% 100% no-repeat;color:#211f21;font-family:Arial,Helvetica,sans-serif;filter:drop-shadow(0 5px 7px #201a1e22)}
     
-    .story-ext-title{text-align:center;margin:4px auto 3px;font-size:16px;line-height:1.1;font-weight:800;letter-spacing:-.07em;white-space:nowrap}.story-ext-subtitle{text-align:center;color:#625e63;font:6px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.11em}.story-ext-rule{border-top:1px dashed #8c8589;margin:10px 0 6px}.story-ext-row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #d8d3d530;font-size:7px;color:#6f686c}.story-ext-row strong{color:#252225;font-size:8px;white-space:nowrap}.story-ext-result{margin-top:8px;padding-top:7px;border-top:1px dashed #8c8589}.story-ext-result-label{color:#6c6268;font:700 6px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}.story-ext-total{margin-top:3px;font-size:clamp(27px,2.2vw,32px);font-weight:800;line-height:1;letter-spacing:-.075em}.story-ext-saving{display:inline-block;margin-top:5px;color:#b61945;font:700 clamp(13px,1.35vw,17px)/1.2 "Bradley Hand","Segoe Print","Comic Sans MS",cursive;letter-spacing:-.02em;transform:rotate(-1deg)}
-    .story-ext-foot{margin-top:8px;padding-top:6px;border-top:1px dashed #8c8589;color:#6d666b;font-size:6px;line-height:1.45}.story-ext-barcode{height:17px;margin:5px auto 0;width:61%;background:repeating-linear-gradient(90deg,#1d1b1c 0 2px,transparent 2px 4px,#1d1b1c 4px 5px,transparent 5px 8px,#1d1b1c 8px 11px,transparent 11px 14px)}.story-ext-checked{width:100%;height:27px;margin-top:6px;border:1px solid #fff;background:#171719;color:#fff;box-shadow:0 2px 0 #d7a4b0;font-size:7px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .story-ext-title{text-align:center;margin:4px auto 3px;font-size:16px;line-height:1.1;font-weight:800;letter-spacing:-.07em;white-space:nowrap}.story-ext-subtitle{text-align:center;color:#625e63;font:6px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.11em}.story-ext-rule{border-top:1px dashed #8c8589;margin:10px 0 6px}.story-ext-kicker{display:flex;justify-content:space-between;align-items:center;margin:8px 1px 2px;color:#716b70;font:6px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase}.story-ext-kicker b{color:#343135;font:700 7px Arial,Helvetica,sans-serif;letter-spacing:.03em}.story-ext-row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #d8d3d530;font-size:7px;color:#6f686c}.story-ext-row>span{display:block;min-width:0}.story-ext-row-primary{display:block;color:#373337;font-size:7px;font-weight:700;letter-spacing:.025em}.story-ext-row small{display:block;margin-top:3px;color:#817a7e;font-size:6px;line-height:1.25}.story-ext-row>strong{color:#252225;font-size:8px;white-space:nowrap}.story-ext-result{margin-top:8px;padding-top:7px;border-top:1px dashed #8c8589}.story-ext-result-label{color:#6c6268;font:700 6px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}.story-ext-total{margin-top:3px;font-size:clamp(27px,2.2vw,32px);font-weight:800;line-height:1;letter-spacing:-.075em}.story-ext-saving{display:inline-block;margin-top:5px;color:#b61945;font:700 clamp(13px,1.35vw,17px)/1.2 "Bradley Hand","Segoe Print","Comic Sans MS",cursive;letter-spacing:-.02em;transform:rotate(-1deg)}
+    .story-ext-foot{margin-top:8px;padding-top:6px;border-top:1px dashed #8c8589;color:#6d666b;font-size:6px;line-height:1.45}.story-ext-barcode{height:17px;margin:5px auto 0;width:61%;background:repeating-linear-gradient(90deg,#1d1b1c 0 2px,transparent 2px 4px,#1d1b1c 4px 5px,transparent 5px 8px,#1d1b1c 8px 11px,transparent 11px 14px)}.story-ext-checked{flex:0 0 27px;width:100%;height:27px;margin-top:6px;border:1px solid #fff;background:#171719;color:#fff;box-shadow:0 2px 0 #d7a4b0;font-size:7px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.story-ext-caption{margin:7px 0 0;text-align:center;color:#4e4a4f;font-size:6px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.story-ext-caption small{display:block;margin-top:3px;color:#68646a;font-size:6px;font-weight:400;letter-spacing:0;text-transform:none}.story-ext-caption a{color:inherit;text-decoration:none;border-bottom:1px solid #d7a4b0}
     .story-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}.story-nav-buttons,.story-step-buttons{display:flex;align-items:center;gap:6px}.story-arrow,.story-step{min-height:40px;border:1px solid #dcd7da;background:#fff;color:#302d30;font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.story-arrow{padding:0 12px}.story-arrow:disabled{opacity:.42}.story-step{width:auto;min-width:66px;padding:0 9px;color:#625e63;font:700 8px Arial,Helvetica,sans-serif;letter-spacing:.02em;text-transform:none}.story-step[aria-current="step"]{background:#171719;border-color:#171719;color:#fff}.story-live-label{min-height:14px;margin:8px 0 0;color:#625e63;font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase}
     @media(max-width:760px){
       .story-stage{aspect-ratio:auto;min-height:760px}
@@ -314,7 +314,7 @@
     <section class="note-strip" aria-label="CodePrice at a glance"><div class="wrap note-grid"><div class="note"><b>See the offer in context</b><p>Product price and advertised discount together on the page.</p></div><div class="note"><b>Skip checkout guesswork</b><p>Get an estimate before trying a code at checkout.</p></div><div class="note"><b>Make your call</b><p>Check the retailer’s terms and confirm the final price before paying.</p></div></div></section>
     <section class="section" id="how"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Hate checkout maths?</div><h2>Know the price<br>before the basket.</h2></div><p>Ever wanted to know what an item might cost after a discount without doing the maths in your head—or waiting until it’s in your basket to find out? With CodePrice, you can see an estimate while you shop. Here’s how it works.</p></div>
         <div class="demo-calculation reveal">
-          <div class="demo-heading"><div class="eyebrow" id="story-step-heading">STEP 1 / 3 · YOU ENTER THE SHOPPING SITE</div><h3 id="story-step-title">You enter the shopping site.</h3><p id="story-step-description">A moving banner shows the code and discount before you browse.</p></div>
+          <div class="demo-heading"><h3 id="story-step-title">You enter the shopping site.</h3><p id="story-step-description">A moving banner shows the code and discount before you browse.</p></div>
           <div class="story-carousel" id="codeprice-story" role="region" aria-roledescription="carousel" aria-label="How CodePrice works">
             <div class="story-stage">
               <section class="story-slide is-active" data-story-slide="0" role="group" aria-roledescription="slide" aria-label="1 of 3: The offer appears on the shop page" aria-hidden="false">
@@ -353,8 +353,8 @@
                     </div>
                     <aside class="story-extension-panel" aria-label="CodePrice extension preview">
                       <div class="story-ext-heading"><span class="story-ext-logo">code<em>price</em></span><span class="story-ext-status" role="status" aria-live="polite" data-story-status>Click extension to scan</span></div>
-                      <div class="story-extension-paper"><div class="story-ext-title">PRICE CHECK</div><div class="story-ext-subtitle">SEE IT BEFORE YOU BUY IT</div><div class="story-ext-rule"></div><div class="story-ext-row"><span>Site price</span><strong data-story-site-price>£94.00</strong></div><div class="story-ext-row"><span data-story-code-row>Offer on this page</span><strong data-story-discount-amount>—</strong></div><div class="story-ext-result"><div class="story-ext-result-label">After CodePrice's calculation</div><div class="story-ext-total" data-story-total aria-live="polite">£—</div><div class="story-ext-saving" data-story-saving>You save —</div></div><p class="story-ext-foot">Estimate from the advertised offer. Confirm eligibility and final price at checkout.</p><div class="story-ext-barcode" aria-hidden="true"></div></div>
-                      <button class="story-ext-checked" type="button" data-story-checked disabled>READY WHEN YOU ARE</button>
+                      <div class="story-extension-paper"><div class="story-ext-title">PRICE CHECK</div><div class="story-ext-subtitle">SEE IT BEFORE YOU BUY IT</div><div class="story-ext-rule"></div><div class="story-ext-kicker"><span>PRODUCT PRICE NOTE</span><b>ESTIMATE</b></div><div class="story-ext-row"><span><span class="story-ext-row-primary">SITE’S PRICE</span><small>As shown on the product page</small></span><strong data-story-site-price>£94.00</strong></div><div class="story-ext-row"><span><span class="story-ext-row-primary" data-story-code-row>SITE DISCOUNT</span><small>Advertised offer</small></span><strong data-story-discount-amount>—</strong></div><div class="story-ext-result"><div class="story-ext-result-label">After CodePrice's calculation</div><div class="story-ext-total" data-story-total aria-live="polite">£—</div><div class="story-ext-saving" data-story-saving>You save —</div></div><p class="story-ext-foot">Estimate based on the advertised offer. Confirm the final price at checkout.</p><div class="story-ext-barcode" aria-hidden="true"></div></div>
+                      <button class="story-ext-checked" type="button" data-story-checked disabled>CHECK THIS PAGE ↻</button><div class="story-ext-caption">SHOP SMART. SPEND WELL.<small>Product details are read locally. <a href="privacy.html">Privacy</a></small></div>
                     </aside>
                   </div>
                 </div>
@@ -394,11 +394,6 @@
         const discountAmount=story.querySelector('[data-story-discount-amount]');
         const totalOutput=story.querySelector('[data-story-total]');
         const savingOutput=story.querySelector('[data-story-saving]');
-        const stepHeadlines=[
-          'STEP 1 / 3 · YOU ENTER THE SHOPPING SITE',
-          'STEP 2 / 3 · YOU OPEN THE BLACK SATIN MINI DRESS',
-          'STEP 3 / 3 · CODEPRICE SCANS AND CALCULATES THE OFFER'
-        ];
         const descriptions=[
           'You enter the shopping site. Its moving banner advertises code 30OFF for 30% off.',
           'You open the black satin dress and see its £94 price, sizes and discount offer.',
@@ -458,8 +453,8 @@
             extension.classList.add('is-detected');
             if(scanStatus)scanStatus.textContent=`${code} found · ${percent}% off`;
             if(codeRow)codeRow.textContent=`Code ${code} · ${percent}% off`;
-            if(discountAmount)discountAmount.textContent=`−${formatGBP(savingCents)}`;
-            if(checkedButton)checkedButton.textContent='CHECKED ✓';
+            if(discountAmount)discountAmount.textContent=`${percent}% off · offer`;
+            if(checkedButton)checkedButton.textContent='CHECK THIS PAGE ↻';
             animateMoney(totalOutput,priceCents,totalCents,reduceMotion?0:900);
             if(savingOutput){
               if(reduceMotion)savingOutput.textContent=`You save ${formatGBP(savingCents)}`;
@@ -494,7 +489,6 @@
             if(index===current)card.setAttribute('aria-current','step');
             else card.removeAttribute('aria-current');
           });
-          if(stepHeading)stepHeading.textContent=stepHeadlines[current];
           const stepTitle=document.getElementById('story-step-title');
           const stepDescription=document.getElementById('story-step-description');
           if(stepTitle)stepTitle.textContent=stepTitles[current];
@@ -506,7 +500,7 @@
             extension.classList.remove('is-popup-open','is-scanning','is-detected');
             if(scanButton){scanButton.classList.toggle('is-pulsing',current===2);scanButton.setAttribute('aria-expanded','false')}
             if(scanStatus)scanStatus.textContent='Click extension to scan';
-            if(codeRow)codeRow.textContent='Offer on this page';
+            if(codeRow)codeRow.textContent='SITE DISCOUNT';
             if(discountAmount)discountAmount.textContent='—';
             if(totalOutput)totalOutput.textContent='£—';
             if(savingOutput)savingOutput.textContent='You save —';
@@ -547,7 +541,10 @@
       });
       const observer=new IntersectionObserver((entries)=>{
         entries.forEach((entry)=>{
-          entry.target.classList.toggle('is-visible',entry.isIntersecting)
+          if(entry.isIntersecting){
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
         });
       },{threshold:.12,rootMargin:'-6% 0px -6% 0px'});
       items.forEach((item)=>observer.observe(item));
