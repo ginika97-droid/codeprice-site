@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodePrice</title>
+  <style>
+    @font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans-700.ttf") format("truetype");font-weight:700;font-display:swap}
+    @font-face{font-family:Manrope;src:url("fonts/manrope-400.ttf") format("truetype");font-weight:400;font-display:swap}
+    @font-face{font-family:Manrope;src:url("fonts/manrope-600.ttf") format("truetype");font-weight:600;font-display:swap}
+    @font-face{font-family:Manrope;src:url("fonts/manrope-700.ttf") format("truetype");font-weight:700;font-display:swap}
+    :root{color-scheme:light;--canvas:#fff;--paper:#fff;--ink:#171719;--muted:#747176;--line:#d9d6d8;--accent:#e7a9b7;--accent-strong:#d790a0;--saving:#c21844;--saving-bg:#ffe4eb}
+    *{box-sizing:border-box;margin:0;padding:0}
+    /* Let the popup grow to its content; percentage min-heights can make Chrome
+       size the action window to a thin strip instead of the full receipt. */
+    html{width:210px;max-width:210px;height:520px;min-height:520px;overflow-x:hidden;overflow-y:hidden}body{width:210px;max-width:210px;height:520px;min-height:520px;max-height:600px;overflow-x:hidden;overflow-y:auto}
+    body{position:relative;isolation:isolate;background-color:#fff;background-image:radial-gradient(ellipse at 16% 18%,#d8d5d830 0,transparent 29%),radial-gradient(ellipse at 87% 48%,#e8dfe330 0,transparent 34%),linear-gradient(122deg,transparent 0 38%,#d8d5d822 38.2%,transparent 39.1% 72%,#e7e3e522 72.2%,transparent 73%);color:var(--ink);font-family:Manrope,Arial,sans-serif}
+    .container{position:relative;z-index:1;padding:10px 14px 12px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .bag-shadow{position:absolute;z-index:-1;width:210px;height:280px;right:-76px;top:188px;opacity:.09;filter:blur(3px);pointer-events:none}
+    .bag-shadow .shape{fill:#aaa5a8}.bag-shadow .handle{fill:none;stroke:#aaa5a8;stroke-width:17;stroke-linecap:round}
+    .top{height:34px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font:700 21px/1 "Instrument Sans",Arial,sans-serif;letter-spacing:-1.2px;color:var(--ink)}
+    .brand span{color:var(--accent-strong)}
+    .receipt-wrap{position:relative;filter:drop-shadow(0 10px 18px #211f223b)}
+    .tape{position:absolute;z-index:2;left:50%;top:-8px;width:78px;height:22px;transform:translateX(-50%) rotate(4deg);background:linear-gradient(110deg,var(--accent),var(--accent-strong));box-shadow:0 2px 4px #30252a29;clip-path:polygon(0 4%,100% 0,96% 100%,3% 92%)}
+    .receipt{position:relative;min-height:430px;padding:29px 23px 20px;background:linear-gradient(112deg,var(--paper),#fff 48%,color-mix(in srgb,var(--paper) 94%,#c9c6c9));clip-path:polygon(0 1%,2% 0,4% 1%,6% 0,8% 1%,10% 0,12% 1%,14% 0,16% 1%,18% 0,20% 1%,22% 0,24% 1%,26% 0,28% 1%,30% 0,32% 1%,34% 0,36% 1%,38% 0,40% 1%,42% 0,44% 1%,46% 0,48% 1%,50% 0,52% 1%,54% 0,56% 1%,58% 0,60% 1%,62% 0,64% 1%,66% 0,68% 1%,70% 0,72% 1%,74% 0,76% 1%,78% 0,80% 1%,82% 0,84% 1%,86% 0,88% 1%,90% 0,92% 1%,94% 0,96% 1%,98% 0,100% 1%,100% 99%,98% 100%,96% 99%,94% 100%,92% 99%,90% 100%,88% 99%,86% 100%,84% 99%,82% 100%,80% 99%,78% 100%,76% 99%,74% 100%,72% 99%,70% 100%,68% 99%,66% 100%,64% 99%,62% 100%,60% 99%,58% 100%,56% 99%,54% 100%,52% 99%,50% 100%,48% 99%,46% 100%,44% 99%,42% 100%,40% 99%,38% 100%,36% 99%,34% 100%,32% 99%,30% 100%,28% 99%,26% 100%,24% 99%,22% 100%,20% 99%,18% 100%,16% 99%,14% 100%,12% 99%,10% 100%,8% 99%,6% 100%,4% 99%,2% 100%,0 99%)}
+    .receipt{background-color:var(--paper);background-image:linear-gradient(112deg,#fff9,var(--paper) 36%,#e9e6e9a8),repeating-linear-gradient(0deg,#39343a08 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,transparent 0 4px,#5a545c06 4px 5px);box-shadow:inset 0 0 0 1px #ffffffa8,inset 1px 0 0 #d8d4d7}
+    .receipt:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;clip-path:inherit;background:radial-gradient(ellipse at 8% 8%,#9992 0,transparent 34%),linear-gradient(177deg,transparent 0 18%,#8c879008 19%,transparent 20% 66%,#8c879008 67%,transparent 68%),linear-gradient(90deg,#7777770a,transparent 5% 94%,#77777710);mix-blend-mode:multiply}
+    .receipt>*{position:relative;z-index:1}
+    .receipt-wrap{filter:drop-shadow(0 1px 1px #1513164d) drop-shadow(0 8px 8px #15131635) drop-shadow(0 18px 20px #1513161f)}
+    /* Photographic paper sits beneath live, sharply rendered receipt text. */
+    .receipt{background:transparent;clip-path:none;box-shadow:none}
+    .receipt:before{inset:0;clip-path:none;background:#fff;mix-blend-mode:normal;opacity:1}
+    .tape{background:linear-gradient(110deg,#f5cbd5ed,var(--accent-strong)db 55%,#f8dce3e8);border:1px solid #fff8;box-shadow:0 2px 5px #30252a35,inset 0 1px #ffffff8c}
+    .receipt-head{text-align:center;padding:0 0 10px;border-bottom:1px dashed #79757a}
+    .receipt-head strong{display:block;font:700 18px/1.1 "Instrument Sans",Arial,sans-serif;letter-spacing:-.07em;color:var(--ink)}
+    .receipt-head small{display:block;margin-top:4px;color:var(--muted);font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}
+    .receipt-kicker{display:flex;justify-content:space-between;align-items:center;margin:12px 0 2px;color:var(--muted);font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+    .receipt-kicker b{color:var(--ink);font:700 8px Manrope,Arial,sans-serif;letter-spacing:.05em}
+    .line-item{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,auto);align-items:start;gap:7px;padding:10px 0;border-top:1px solid var(--line)}
+    .line-item .num{color:#c4c0c3;font:10px ui-monospace,SFMono-Regular,Menlo,monospace}
+    .line-item .copy{min-width:0;color:var(--ink);font-size:9px;font-weight:700;line-height:1.25;letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere}
+    .line-item .copy small{display:block;margin-top:3px;color:var(--muted);font-size:8px;font-weight:400;letter-spacing:0;text-transform:none}
+    .line-item strong{min-width:0;max-width:120px;color:var(--ink);font:700 11px/1.25 Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums;text-align:right;white-space:normal;overflow-wrap:anywhere}
+    .line-item[hidden]{display:none}
+    .shipping-line .copy{color:#42664d}
+    .shipping-line strong{max-width:112px;color:#42664d;font-size:8px;line-height:1.3}
+    .price-breakdown[hidden]{display:none}
+    .manual-offer{padding:8px 0;border-top:1px solid var(--line)}
+    .manual-offer[hidden]{display:none}
+    .manual-offer label{display:block;margin-bottom:5px;color:var(--muted);font-size:8px;font-weight:700}
+    .manual-offer-row{display:flex;gap:6px}
+    .manual-offer input{width:80px;height:26px;border:1px solid var(--line);background:#fff;color:#171719;padding:3px 6px;font:600 10px Manrope,Arial,sans-serif}
+    .manual-offer button{flex:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 8px Manrope,Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
+    .copy-code-control{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:-2px}
+    .copy-code-control[hidden],.copy-code[hidden]{display:none}
+    .copy-code{min-height:22px;padding:3px 7px;border:1px solid #c98695;background:#fff7f8;color:#51383f;font:700 7px Manrope,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .copy-code:hover{background:#f9e9ed}
+    .copy-code:focus-visible{outline:2px solid #9e4560;outline-offset:2px}
+    .copy-code-feedback{color:#6c4a53;font-size:7px;text-align:right}
+    .final{margin-top:3px;padding:11px 0 9px;border-top:1px dashed #79757a;border-bottom:1px dashed #79757a}
+    .label{display:flex;align-items:center;gap:7px;width:max-content;max-width:100%;padding-bottom:5px;border-bottom:1px solid #d7afb8;color:#40393d;font:700 9px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.085em;text-transform:uppercase;margin-bottom:7px}.label:before{content:"";flex:0 0 3px;height:10px;background:#cc8998;box-shadow:1px 0 #fff9}
+    .price{color:var(--ink);font:700 43px/1 "Instrument Sans",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.055em;margin:2px 0 4px;transition:color 300ms ease,text-shadow 300ms ease}
+    .price.price-settled{text-shadow:0 0 13px color-mix(in srgb,var(--accent-strong) 35%,transparent)}
+    .rolling{transform:translateY(-1px);filter:blur(.4px);transition:transform 220ms ease-out,filter 220ms ease-out;will-change:transform,filter}
+    .savings{display:inline-block;position:relative;max-width:100%;padding:3px 5px 7px;color:#d20e45;font:600 13px/1.2 Manrope,Arial,sans-serif;letter-spacing:.01em}.savings.is-saving{padding:2px 5px 8px;color:#c8103f;font:700 18px/1.35 "Bradley Hand","Segoe Print","Comic Sans MS",cursive;letter-spacing:.015em;transform:rotate(-.45deg);mix-blend-mode:multiply;text-shadow:0 .15px .15px #8b002a44}.savings.is-saving:after{content:"";position:absolute;left:6px;bottom:3px;width:70%;height:1.7px;border-radius:50% 42% 48% 35%;background:currentColor;opacity:.58;transform:rotate(-.8deg)}
+    .divider{height:0;border-top:1px dashed #79757a;margin:9px 0 7px}
+    .message{color:#4e494e;font-size:9px;line-height:1.45;min-height:24px;margin:0 0 7px}
+    .badge{display:inline-block;padding:4px 7px;background:var(--accent);color:#201a1d;font:700 7px Manrope,Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+    .badge[data-state="scanning"],.badge[data-state="estimate"],.badge[data-state="error"]{background:#e7e5e6;color:#383438}
+    .barcode{height:27px;width:130px;margin:11px auto 3px;background:repeating-linear-gradient(90deg,#171719 0 2px,transparent 2px 4px,#171719 4px 5px,transparent 5px 8px,#171719 8px 11px,transparent 11px 13px)}
+    .barcode-label{text-align:center;color:#282529;font:7px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.32em;padding-left:.32em}
+    .check{display:block;width:min(100%,316px);height:39px;margin:12px auto 0;border:1px solid #fff;background:#171719;color:#fff;font:700 9px Manrope,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;box-shadow:0 3px 0 var(--accent-strong);cursor:pointer;transition:transform 140ms ease,filter 160ms ease,box-shadow 160ms ease}
+    .check:hover{filter:brightness(1.12)}.check:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-strong)}.check:disabled{cursor:wait;opacity:.65}
+    .footer{margin-top:9px;color:#4e4a4f;text-align:center;font-size:8px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+    .privacy-note{margin-top:4px;color:#68646a;text-align:center;font-size:8px}.privacy-note a{color:#28252a;text-decoration-color:#f0bdc9;text-underline-offset:2px}
+    /* Keep the receipt and action aligned to the full popup width. */
+    .container{display:block;width:100%;min-width:0;padding:6px 7px 7px}
+    .receipt-wrap{display:block;width:100%;max-width:none;min-width:0}
+    .receipt{display:block;width:100%;max-width:none;min-width:0}
+    .check{width:100%;max-width:none}
+    /* Compact popup keeps more of the product page visible beside the estimate. */
+    .container{padding:6px 7px 7px}
+    .top{height:24px;margin-bottom:5px}
+    .brand{font-size:18px}
+    .bag-shadow{width:130px;height:175px;right:8px;top:135px}
+    .receipt{min-height:430px;padding:18px 12px 10px}
+    .receipt-head{padding-bottom:7px}
+    .receipt-head strong{font-size:16px}
+    .receipt-head small{font-size:6.5px;letter-spacing:.11em}
+    .receipt-kicker{margin:8px 0 2px;font-size:6.5px;letter-spacing:.07em}
+    .line-item{grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:6px 0}
+    .line-item .num{display:none}
+    .line-item .copy{font-size:7.5px;letter-spacing:.035em}
+    .line-item .copy small{font-size:6.5px}
+    .line-item strong{max-width:92px;font-size:8.5px;line-height:1.25}
+    .manual-offer{padding:5px 0}
+    .final{padding:8px 0 6px}
+    .label{font-size:7px;letter-spacing:.045em;margin-bottom:5px}
+    .price{font-size:31px}
+    .savings.is-saving{font-size:14px;line-height:1.28}
+    .savings.is-no-saving{display:block;padding:3px 1px 5px;color:#69444f;font:700 13px/1.3 Manrope,Arial,sans-serif;letter-spacing:0;transform:none;mix-blend-mode:normal}
+    .divider{margin:6px 0 4px}
+    .message{font-size:7px;min-height:18px;margin-bottom:4px}
+    .message.is-eligibility-alert{min-height:0;margin:7px 0 9px;padding:9px 10px;border-left:3px solid #c8798d;background:#fff0f3;color:#38232a;font-size:10px;font-weight:700;line-height:1.45;box-shadow:inset 0 0 0 1px #efd4db}
+    .message.is-price-note{min-height:0;margin:7px 0 9px;padding:8px 9px;border-left:3px solid #c8798d;background:#fff5f6;color:#38232a;font-size:8.5px;font-weight:700;line-height:1.4;box-shadow:inset 0 0 0 1px #efd4db;overflow-wrap:anywhere}
+    .barcode{height:16px;margin:6px auto 2px}
+    .barcode-label{font-size:6px}
+    .check{width:min(100%,200px);height:30px;margin-top:6px}
+    .footer{margin-top:6px;font-size:7px}
+    .privacy-note{margin-top:3px;font-size:7px}
+    @media(max-height:520px){body{max-height:72vh}.receipt{padding-top:15px;padding-bottom:9px}.barcode{height:14px;margin-top:4px}}
+    @media(prefers-reduced-motion:reduce){.rolling{transform:none;filter:none;transition:none}.savings.is-saving{transform:none}.check{transition:none}}
+    /* Display-sized, accent-only visual interpretation of the real receipt popup. */
+    :root{--accent:var(--demo-accent,#000);--accent-strong:var(--demo-accent,#000);--ink:#000;--paper:#fff;--line:#000;--muted:#000}
+    html,body{width:100%;max-width:none;height:auto;min-height:0;max-height:none;overflow-x:hidden;overflow-y:auto;background:#fff}
+    body{background-image:none}
+    .container{padding:17px 16px 12px}
+    .top{height:28px;margin-bottom:12px}.brand{font-size:23px}.brand span{color:#000;text-decoration:underline;text-decoration-color:var(--demo-accent);text-underline-offset:3px}
+    .bag-shadow{display:none}.receipt-wrap{filter:none;border:1px solid #000;box-shadow:0 8px 20px #0001}
+    .receipt{min-height:0;padding:18px 16px 15px}.receipt:before{background:#fff}
+    .tape{height:22px;background:var(--demo-accent);border-color:var(--demo-accent)}
+    .receipt-head strong{font-size:20px}.receipt-head small,.receipt-kicker,.badge{font-size:9px}
+    .badge,.badge[data-state]{background:var(--demo-accent);color:var(--demo-ink)}
+    .line-item{padding:10px 0}.line-item .copy{font-size:11px}.line-item .copy small{font-size:10px}
+    .line-item strong{font-size:12px;max-width:125px}.shipping-line .copy,.shipping-line strong{color:#000}
+    .label{font-size:9px;border-color:#000;color:#000}.label:before{background:var(--demo-accent)}
+    .price{font-size:43px}.savings,.savings.is-saving,.savings.is-no-saving{color:#000;font:700 14px/1.35 Manrope,Arial,sans-serif;background:var(--demo-accent);color:var(--demo-ink);padding:4px 7px;mix-blend-mode:normal;transform:none;text-shadow:none}
+    .savings.is-saving:after{display:none}.message,.message.is-eligibility-alert,.message.is-price-note{color:#000;background:#fff;font-size:11px;line-height:1.4;padding:5px 0;border-color:var(--demo-accent);box-shadow:none}
+    .check{width:100%;height:34px;background:#000;color:#fff;box-shadow:0 3px 0 var(--demo-accent);font-size:11px}
+    .copy-code{font-size:10px;color:#000;border-color:#000;background:#fff;padding:5px 7px}.copy-code:hover{background:#fff;outline:2px solid var(--demo-accent)}
+    .copy-code-feedback,.manual-offer label{font-size:10px;color:#000}.manual-offer input{font-size:12px}.manual-offer button{font-size:10px}
+    .footer,.privacy-note{font-size:9px;color:#000}.barcode-label{font-size:8px}
+    /* Real paper photograph below the live receipt data and thermal print. */
+    .receipt-wrap{border:none;box-shadow:none;filter:drop-shadow(0 3px 2px #0002) drop-shadow(0 8px 9px #0003) drop-shadow(0 16px 15px #0001);padding:0}
+    .receipt{background:transparent;padding:26px 24px 24px;isolation:isolate}
+    .receipt:before{background:url("../../assets/receipt-paper-texture.png") center/100% 100% no-repeat;opacity:1}
+    .receipt>*{z-index:1}
+    .tape{top:-2px;width:103px;height:25px;transform:translateX(-50%) rotate(5deg);background:linear-gradient(105deg,color-mix(in srgb,var(--demo-accent) 70%,#fff),var(--demo-accent) 50%,color-mix(in srgb,var(--demo-accent) 78%,#fff));border:1px solid #fff6;box-shadow:0 2px 4px #0003,inset 0 1px 2px #fff9;clip-path:polygon(1% 4%,99% 0,97% 95%,2% 100%,0 73%,2% 53%,0 32%)}
+    .receipt-head strong,.receipt-kicker,.line-item strong,.price,.barcode-label{font-variant-numeric:tabular-nums}
+    .receipt-head,.final,.divider{border-color:#000a}
+    .line-item{border-color:#0004}.message,.message.is-eligibility-alert,.message.is-price-note{background:transparent}
+    .savings.is-saving{background:transparent;color:#000;position:relative;font:700 15px/1.4 Manrope,Arial,sans-serif;padding:4px 8px;isolation:isolate}
+    .savings.is-saving:before{content:"";position:absolute;z-index:-1;inset:2px -1px 2px;background:var(--demo-accent);transform:rotate(-1deg) skewX(-4deg);opacity:.87;border-radius:2px}
+    .savings.is-saving{color:var(--demo-ink)}
+    .barcode{opacity:.89}.receipt .copy-code{background:#fff8}.container{padding:17px 8px 14px}
+    .receipt .price{font-size:43px;letter-spacing:-.055em}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <svg class="bag-shadow" viewBox="0 0 260 300" aria-hidden="true"><path class="handle" d="M82 101 C88 32 178 30 192 101"></path><path class="shape" d="M54 96 Q63 85 82 89 L199 89 Q217 87 224 105 L239 244 Q241 260 221 263 L42 263 Q25 260 28 244 L40 112 Q42 100 54 96Z"></path></svg>
+    <header class="top"><div class="brand">code<span>price</span></div></header>
+    <div class="receipt-wrap"><div class="tape" aria-hidden="true"></div><section class="receipt" aria-label="CodePrice estimate receipt">
+      <header class="receipt-head"><strong>PRICE CHECK</strong><small>CODEPRICE · CODE THE PRICE</small></header>
+      <div class="receipt-kicker"><span>PRODUCT PRICE NOTE</span><b id="status" class="badge" role="status" aria-live="polite">WAITING</b></div>
+      <div id="priceBreakdown" class="price-breakdown" hidden>
+        <div class="line-item"><span class="num">01</span><span class="copy">Site’s price<small>As shown on the product page</small></span><strong id="currentPrice">—</strong></div>
+        <div id="discountLine" class="line-item"><span class="num">02</span><span class="copy">Site discount<small>Advertised offer</small></span><strong id="couponDetail">—</strong><div id="copyCodeControl" class="copy-code-control" hidden><button id="copyCode" class="copy-code" type="button">Copy discount code</button><span id="copyCodeFeedback" class="copy-code-feedback" role="status" aria-live="polite"></span></div></div>
+        <div id="shippingLine" class="line-item shipping-line" hidden><span class="num">03</span><span class="copy">Shipping offer<small id="shippingNote">Eligibility depends on the retailer’s terms</small></span><strong id="shippingDetail">—</strong></div>
+      </div>
+      <div id="manualOffer" class="manual-offer" hidden><label for="manualDiscount">Enter the offer percentage shown by the retailer:</label><div class="manual-offer-row"><input id="manualDiscount" type="number" min="0.01" max="99.99" step="0.01" inputmode="decimal" placeholder="e.g. 30"><button id="applyManualOffer" type="button">CALCULATE</button></div></div>
+      <div class="final"><div class="label">After CodePrice's calculation</div><div id="finalPrice" class="price">—</div><div id="savings" class="savings">Scan a product to calculate.</div></div>
+      <div class="divider"></div><div id="message" class="message">CodePrice will check the product price and advertised offer on this page.</div>
+      <div class="barcode" aria-hidden="true"></div><div class="barcode-label">CP · PRICE NOTE</div>
+    </section></div>
+    <button id="checkPage" class="check" type="button">RE-SCAN PAGE ↻</button>
+    <div class="footer">SHOP SMART. SPEND WELL.</div>
+    <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+    <p class="privacy-note">Reading the fictional shop page only.</p>
+  </div>
+  <script src="../demo-scanner.js"></script><script src="adapter.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
